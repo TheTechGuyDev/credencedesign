@@ -1,0 +1,61 @@
+name: Deploy to credencedesignbuild.ca
+# Started by hand from the Actions tab. "check" only tests the login and changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check = test the login only, live = upload the website
+        type: choice
+        options: [check, live]
+        default: check
+permissions:
+  contents: read
+concurrency:
+  group: domain
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      CONTACT_TO: ${{ secrets.CONTACT_TO }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the secrets
+        run: |
+          for v in FTP_USERNAME LFTP_PASSWORD CONTACT_TO; do
+            [ -n "${!v}" ] || { echo "::error::A secret is missing: ${v/LFTP_PASSWORD/FTP_PASSWORD}"; exit 1; }
+          done
+          php -r 'exit(filter_var(trim(getenv("CONTACT_TO")), FILTER_VALIDATE_EMAIL) ? 0 : 1);' || { echo "::error::CONTACT_TO is not a valid email address"; exit 1; }
+      - name: Build
+        run: |
+          node build.mjs
+          rm dist/config.sample.php
+          php -r '$c = ["to" => trim(getenv("CONTACT_TO")), "from" => "website@credencedesignbuild.ca"]; file_put_contents("dist/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");'
+      - name: Install the upload tool
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Test the login
+        run: |
+          cat > "$RUNNER_TEMP/open.lftp" <<EOF
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:timeout 30
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ssl:verify-certificate yes
+          open --user "$FTP_USERNAME" --env-password ftp://ftp.credencedesignbuild.ca
+          EOF
+          { cat "$RUNNER_TEMP/open.lftp"; echo "cls -1a"; } > "$RUNNER_TEMP/list.lftp"
+          lftp -f "$RUNNER_TEMP/list.lftp" > "$RUNNER_TEMP/files.txt"
+          echo "Login works."
+          if grep -qE '^wp-config\.php$' "$RUNNER_TEMP/files.txt"; then echo "WordPress is still in this folder, so it is the right one."; else echo "WordPress is not in this folder."; fi
+      - name: Upload the website
+        if: inputs.mode == 'live'
+        run: |
+          { cat "$RUNNER_TEMP/open.lftp"; echo "mirror --reverse --no-perms --parallel=3 dist/ ./"; } > "$RUNNER_TEMP/up.lftp"
+          lftp -f "$RUNNER_TEMP/up.lftp"
+          echo "Uploaded."
