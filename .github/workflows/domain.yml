@@ -38,6 +38,13 @@ jobs:
           php -r '$c = ["to" => trim(getenv("CONTACT_TO")), "from" => "website@credencedesignbuild.ca"]; file_put_contents("dist/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");'
       - name: Install the upload tool
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Show the server certificate
+        run: |
+          h=ftp.credencedesignbuild.ca
+          getent ahostsv4 $h | awk '{print $1}' | sort -u | while read -r ip; do echo "address $ip is $(dig +short -x "$ip" | tr '\n' ' ')"; done
+          timeout 30 openssl s_client -connect $h:21 -starttls ftp -servername $h -showcerts </dev/null >"$RUNNER_TEMP/cert.txt" 2>&1 || true
+          grep -E '^ *[0-9] s:|^ *i:|Verif' "$RUNNER_TEMP/cert.txt" || true
+          openssl x509 -in "$RUNNER_TEMP/cert.txt" -noout -subject -issuer -dates -ext subjectAltName -fingerprint -sha256 || true
       - name: Test the login
         run: |
           cat > "$RUNNER_TEMP/open.lftp" <<EOF
