@@ -20,6 +20,7 @@ jobs:
       LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       CONTACT_TO: ${{ secrets.CONTACT_TO }}
       MODE: ${{ inputs.mode }}
+      FTP_HOST: gra110.truehost.cloud
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,13 +39,23 @@ jobs:
           php -r '$c = ["to" => trim(getenv("CONTACT_TO")), "from" => "website@credencedesignbuild.ca"]; file_put_contents("dist/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");'
       - name: Install the upload tool
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
-      - name: Show the server certificate
+      # The host sends a valid certificate but leaves out the intermediate one.
+      # Fetch it, and accept it only if the whole chain leads to a trusted root.
+      - name: Verify the server certificate
         run: |
-          h=ftp.credencedesignbuild.ca
-          getent ahostsv4 $h | awk '{print $1}' | sort -u | while read -r ip; do echo "address $ip is $(dig +short -x "$ip" | tr '\n' ' ')"; done
-          timeout 30 openssl s_client -connect $h:21 -starttls ftp -servername $h -showcerts </dev/null >"$RUNNER_TEMP/cert.txt" 2>&1 || true
-          grep -E '^ *[0-9] s:|^ *i:|Verif' "$RUNNER_TEMP/cert.txt" || true
-          openssl x509 -in "$RUNNER_TEMP/cert.txt" -noout -subject -issuer -dates -ext subjectAltName -fingerprint -sha256 || true
+          cd "$RUNNER_TEMP"
+          timeout 30 openssl s_client -connect $FTP_HOST:21 -starttls ftp -servername $FTP_HOST </dev/null 2>/dev/null | openssl x509 -out server.pem
+          : > chain.pem; cp server.pem next.pem
+          for hop in 1 2 3; do
+            openssl verify -verify_hostname $FTP_HOST -untrusted chain.pem server.pem >/dev/null 2>&1 && break
+            url=$(openssl x509 -in next.pem -noout -ext authorityInfoAccess | sed -n 's/.*CA Issuers - URI://p' | head -1)
+            [ -n "$url" ] || break
+            curl -fsS --max-time 30 "$url" -o issuer.der
+            openssl x509 -inform DER -in issuer.der -out next.pem 2>/dev/null || openssl pkcs7 -inform DER -in issuer.der -print_certs | openssl x509 -out next.pem
+            cat next.pem >> chain.pem
+          done
+          openssl verify -verify_hostname $FTP_HOST -untrusted chain.pem server.pem
+          cat /etc/ssl/certs/ca-certificates.crt chain.pem > trusted.pem
       - name: Test the login
         run: |
           cat > "$RUNNER_TEMP/open.lftp" <<EOF
@@ -54,7 +65,8 @@ jobs:
           set ftp:ssl-force yes
           set ftp:ssl-protect-data yes
           set ssl:verify-certificate yes
-          open --user "$FTP_USERNAME" --env-password ftp://ftp.credencedesignbuild.ca
+          set ssl:ca-file $RUNNER_TEMP/trusted.pem
+          open --user "$FTP_USERNAME" --env-password ftp://$FTP_HOST
           EOF
           { cat "$RUNNER_TEMP/open.lftp"; echo "cls -1a"; } > "$RUNNER_TEMP/list.lftp"
           lftp -f "$RUNNER_TEMP/list.lftp" > "$RUNNER_TEMP/files.txt"
