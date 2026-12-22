@@ -69,13 +69,6 @@ function smtp_send(array $c, string $replyTo, string $subject, string $body): vo
     fclose($s);
 }
 
-// TEMPORARY: checks the mail server connection, sends nothing
-if (isset($_GET['servercheck'])) {
-    try { smtp_open('gra110.truehost.cloud'); echo '{"mailserver":"ok"}'; }
-    catch (Throwable $e) { echo json_encode(['mailserver' => $e->getMessage()]); }
-    exit;
-}
-
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') done(false, 'Please use the contact form.', 405);
 $thanks = 'Thank you. Your message has been sent and we will reply as soon as possible.';
 if (field('website', 200) !== '') done(true, $thanks); // hidden field that only bots fill in
