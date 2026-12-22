@@ -10,11 +10,11 @@ Static website for credencedesignbuild.ca. No WordPress and no database.
 
     node build.mjs
 
-Upload everything inside `dist/` to `public_html`. Every push to `main` also updates the GitHub Pages copy.
+Every push to `main` builds the site and uploads it to `public_html` on credencedesignbuild.ca, and updates the GitHub Pages copy. Uploading never deletes files on the server.
 
 ## Contact form
 
-On the server, copy `config.sample.php` to `config.php` and fill in both addresses. Never commit `config.php`.
+Messages go to the address in the `CONTACT_TO` repository secret. The deploy writes it into `config.php` on the server. Never commit `config.php`.
 
 ## Phone, address and social links
 

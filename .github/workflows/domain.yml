@@ -1,6 +1,9 @@
 name: Deploy to credencedesignbuild.ca
-# Started by hand from the Actions tab. "check" only tests the login and changes nothing.
+# Every push to main updates the live site. It can also be started by hand from the
+# Actions tab, where "check" only tests the login and changes nothing.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -77,7 +80,7 @@ jobs:
             if grep -qxE "$n/?" "$RUNNER_TEMP/files.txt"; then echo "found: $n"; fi
           done
       - name: Upload the website
-        if: inputs.mode == 'live'
+        if: github.event_name == 'push' || inputs.mode == 'live'
         run: |
           { cat "$RUNNER_TEMP/open.lftp"; echo "mirror --reverse --no-perms --parallel=3 dist/ ./"; } > "$RUNNER_TEMP/up.lftp"
           lftp -f "$RUNNER_TEMP/up.lftp"
