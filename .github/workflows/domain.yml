@@ -72,6 +72,10 @@ jobs:
           lftp -f "$RUNNER_TEMP/list.lftp" > "$RUNNER_TEMP/files.txt"
           echo "Login works."
           if grep -qE '^wp-config\.php$' "$RUNNER_TEMP/files.txt"; then echo "WordPress is still in this folder, so it is the right one."; else echo "WordPress is not in this folder."; fi
+          echo "Items in this folder: $(grep -cvE '^\.{1,2}/?$' "$RUNNER_TEMP/files.txt" || true)"
+          for n in wp-admin wp-content wp-includes index.php index.html .htaccess .well-known cgi-bin public_html credencedesignbuild.ca github; do
+            if grep -qxE "$n/?" "$RUNNER_TEMP/files.txt"; then echo "found: $n"; fi
+          done
       - name: Upload the website
         if: inputs.mode == 'live'
         run: |
