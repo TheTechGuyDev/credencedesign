@@ -14,6 +14,20 @@ function field(string $key, int $max): string {
     return is_string($v) ? mb_substr(trim($v), 0, $max) : '';
 }
 
+// Always answer in a form the page can read, even if the server fails
+ini_set('display_errors', '0');
+set_exception_handler(function (Throwable $e): void {
+    error_log('contact.php: ' . $e->getMessage());
+    done(false, 'The message was not sent because of a problem on our side. Please try again later.', 500);
+});
+
+// TEMPORARY: server check
+if (isset($_GET['servercheck'])) {
+    $c = is_file(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : null;
+    echo json_encode(['php' => PHP_VERSION, 'mail' => function_exists('mail'), 'fsockopen' => function_exists('fsockopen'), 'stream_socket_client' => function_exists('stream_socket_client'), 'config' => is_array($c), 'temp' => is_writable(sys_get_temp_dir())]);
+    exit;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') done(false, 'Please use the contact form.', 405);
 $thanks = 'Thank you. Your message has been sent and we will reply as soon as possible.';
 if (field('website', 200) !== '') done(true, $thanks); // hidden field that only bots fill in
