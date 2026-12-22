@@ -1,0 +1,240 @@
+{
+  "site": {
+    "name": "Credence Design Build",
+    "url": "https://credencedesignbuild.ca",
+    "tagline": "We Design. Build. Inspire.",
+    "phone": "",
+    "email": "",
+    "address": "",
+    "mapQuery": "Calgary, AB, Canada",
+    "social": { "facebook": "", "twitter": "", "instagram": "", "linkedin": "" },
+    "cta": {
+      "title": "How can we help?",
+      "text": "Let’s bring your real estate vision to life. Contact us today for expert design, development, investment, and management solutions.",
+      "button": "Contact Us"
+    }
+  },
+  "featured": [
+    {
+      "name": "Multi-Family Residence",
+      "text": "Transforming urban lots into vibrant, high-performing residential spaces.",
+      "images": [
+        { "image": "multi-family-side", "alt": "Multi-family residence seen from the corner" },
+        { "image": "multi-family-front", "alt": "Multi-family residence, front view" }
+      ]
+    },
+    {
+      "name": "Custom Duplex",
+      "text": "Designed to maximize natural light, functional living space, and modern curb appeal.",
+      "images": [
+        { "image": "custom-duplex-side", "alt": "Custom duplex at night, seen from the front path" },
+        { "image": "custom-duplex-front", "alt": "Custom duplex at night, front view" }
+      ]
+    }
+  ],
+  "faqs": {
+    "dream-home": { "q": "How can I achieve my dream of a custom home?", "a": "Building a custom home is an exciting but complex process that requires careful planning, budgeting, and execution. Our team will collaborate with you to define your vision and goals, plan, design, and build your home. We’ll handle everything from start to finish to bring your vision to life." },
+    "customize": { "q": "Can I customize my home design?", "a": "Absolutely! We work closely with clients to create fully customized luxury homes tailored to their style, preferences, and lifestyle needs." },
+    "timeline": { "q": "How long does it take to build a custom home?", "a": "The timeline varies depending on the size, complexity, and permitting process, but most custom homes take 12 to 24 months from design to completion." },
+    "materials": { "q": "Do you help with choosing materials and finishes?", "a": "Yes, our design team assists with material selection, interior finishes, and custom features to bring your vision to life." },
+    "what-development": { "q": "What is real estate development?", "a": "Real estate development is the process of acquiring land, designing, financing, and constructing residential, commercial, or mixed-use properties. It involves everything from planning to final project delivery." },
+    "property-types": { "q": "What types of properties do you develop?", "a": "We focus on custom luxury homes, residential communities, commercial spaces, and mixed-use developments, ensuring high-quality craftsmanship and modern design." },
+    "design-build": { "q": "Do you offer design-build services?", "a": "Yes! Our design-build approach streamlines the process by integrating architecture, engineering, and construction under one roof, ensuring a seamless experience." },
+    "start-project": { "q": "How do I start a custom home or development project with you?", "a": "Simply contact us for a consultation, and we’ll discuss your vision, budget, and next steps to bring your dream property to life." },
+    "permits": { "q": "Do you handle permits and approvals?", "a": "Yes, we manage the entire permitting process, ensuring compliance with local zoning laws and building regulations." },
+    "investors": { "q": "Do you offer support for investors?", "a": "We offer investment opportunities and advisory services to investors. Our development and redevelopment projects provide opportunities to partner with interested investors." },
+    "financing": { "q": "Do you offer financing options for custom home projects?", "a": "While we don’t provide direct financing, we can connect you with trusted lenders who specialize in construction loans and mortgage financing." },
+    "good-investment": { "q": "Is real estate development a good investment?", "a": "Yes! Real estate development can generate high returns, whether you plan to sell, lease, or hold properties for long-term appreciation." },
+    "start-investing": { "q": "How do I get started with a real estate investment project?", "a": "Contact our team for a free consultation, and we’ll guide you through market research, budgeting, design, and development." },
+    "sustainable": { "q": "Are your projects sustainable and eco-friendly?", "a": "We incorporate sustainable and eco-friendly practices into our projects. Sustainability in real estate is crucial for reducing environmental impact, improving energy efficiency, and enhancing long-term value." },
+    "eco-homes": { "q": "Do you build eco-friendly homes?", "a": "Yes! We incorporate sustainable materials, energy-efficient systems, and smart home technology for environmentally friendly and future-ready homes." },
+    "smart-home": { "q": "What smart home features can be included?", "a": "We offer home automation, energy monitoring, security systems, and climate control for enhanced convenience and efficiency." }
+  },
+  "pages": [
+    {
+      "slug": "", "nav": "Home", "title": "Credence Design Build | Real estate development, design build and custom homes",
+      "description": "Full-service real estate development and design-build firm: custom homes, design build, development, and investment advisory.",
+      "sections": [
+        { "type": "hero", "title": ["Transforming Spaces", "Building Communities"], "services": ["Real Estate Development", "Design Build", "Custom Homes", "Investment & Advisory"],
+          "slides": ["red-frame-aerial", "custom-duplex-front", "red-frame-street", "multi-family-front", "house-under-construction"] },
+        { "type": "mosaic", "items": [
+            { "title": "Investment and Advisory", "link": "investments-advisory", "image": "red-frame-slices", "alt": "Multi-family building shown in diagonal slices", "text": "We are a full-service real estate development and design-build firm creating exceptional properties that deliver long-term value. With expertise spanning development, investment, design, construction, and advisory, we offer a comprehensive approach to transforming ideas into thriving assets." },
+            { "title": "Custom Homes", "link": "custom-homes", "image": "framing-living", "alt": "Framed living area with large sliding doors", "text": "We specialize in turning your vision into reality. From concept to completion, we craft luxury custom homes tailored to your lifestyle, needs, and dreams.", "textFirst": true }
+          ] },
+        { "type": "featured", "title": "Featured Projects", "text": "A closer look at recent work, shown from more than one angle." },
+        { "type": "mosaic", "items": [
+            { "title": "Real Estate Development", "link": "real-estate", "image": "red-frame-aerial", "alt": "Aerial view of a multi-family development", "text": "We offer innovative designs, prime locations, sustainable solutions, and unmatched quality. Partner with us to shape the spaces where people live, work, and thrive. Let’s build a brighter future together!", "textFirst": true },
+            { "title": "Design Build", "link": "design-build", "image": "house-under-construction", "alt": "House exterior under construction", "text": "At CDB, we bring visions to life with seamless design-build solutions. From concept to completion, we handle every detail, creating spaces that are as functional as they are beautiful.", "strong": "We Design. Build. Inspire." }
+          ] },
+        { "type": "mission",
+          "mission": { "title": "Mission", "image": "floor-plan-foundation", "alt": "Foundation construction plan", "text": "Our mission is to transform visions into reality by seamlessly integrating design and construction. As a design-builder, we are committed to delivering innovative, high-quality, and sustainable spaces that inspire and endure. Through collaboration, craftsmanship, and exceptional service, we aim to exceed our clients’ expectations, foster lasting relationships, and create environments that enhance lives and communities." },
+          "vision": { "title": "Vision", "drawing": "elevations", "render": "red-frame-street", "text": "To be the leading design-build company recognized for redefining the construction experience through innovation, integrity, and excellence. We envision creating timeless, sustainable spaces that inspire creativity, strengthen communities, and set the standard for quality and collaboration in the industry." } },
+        { "type": "values", "title": "Our Values", "text": "These values reflect our commitments and how we are shaping the real estate sector.", "items": [
+            { "icon": "lightbulb", "title": "Innovation", "text": "We embrace creativity and forward-thinking solutions to deliver cutting-edge designs and efficient construction processes." },
+            { "icon": "award", "title": "Excellence", "text": "We are dedicated to the highest standards of quality in every project, ensuring precision, durability, and client satisfaction." },
+            { "icon": "compass", "title": "Integrity", "text": "We build trust through honesty, transparency, and ethical practices in every interaction and decision." },
+            { "icon": "handshake", "title": "Collaboration", "text": "We foster a team-oriented approach, valuing open communication and partnerships with clients, architects, and contractors to achieve shared goals." },
+            { "icon": "leaf", "title": "Sustainability", "text": "We are committed to creating environmentally responsible and energy-efficient spaces that contribute to a better future for our planet." },
+            { "icon": "user-check", "title": "Customer-Centric", "text": "Our clients are at the heart of everything we do. We strive to understand their needs and exceed their expectations with tailored solutions and exceptional service." }
+          ] },
+        { "type": "services", "title": "Our Services", "text": "From visionary designs to flawless execution, we craft expertly designed custom-built luxury homes tailored to your lifestyle and develop innovative modern structures that fit thriving communities for the future." },
+        { "type": "faq", "title": "FAQ", "text": "Answers to your most pressing real estate questions, from design and construction to development and investment.", "items": ["dream-home", "customize", "timeline", "materials", "what-development", "smart-home"] }
+      ]
+    },
+    {
+      "slug": "service", "nav": "Services", "title": "Services | Credence Design Build", "description": "Development, design build, custom homes, and investment & advisory from one team.",
+      "sections": [
+        { "type": "banner", "title": "Services", "image": "multi-family-side", "text": "From visionary designs to flawless execution, we craft expertly designed custom-built luxury homes tailored to your lifestyle and develop innovative modern structures that fit thriving communities for the future." },
+        { "type": "services" }
+      ]
+    },
+    {
+      "slug": "about", "nav": "About Us", "title": "About us | Credence Design Build", "description": "We transform visions into reality through exceptional real estate design, development, investment, and management.",
+      "sections": [
+        { "type": "banner", "title": "About us", "image": "red-frame-aerial", "text": "We specialize in transforming visions into reality through exceptional real estate design, development, investment, and management." },
+        { "type": "statement", "title": "We Approach Every Home Like Ours", "text": ["With a seamless approach, we handle every step of the process — from crafting visionary designs and executing flawless developments to providing expert investment guidance and top-tier advisory services. Our commitment to excellence, integrity, and customer satisfaction sets us apart, making us the trusted partner for your real estate needs.", "Join us as we redefine real estate with creativity, precision, and purpose. Let’s build the future together."] },
+        { "type": "split", "title": "Custom Homes", "link": "custom-homes", "image": "elevations", "alt": "South and north elevation drawings", "text": "We specialize in turning your vision into reality. From concept to completion, we craft luxury custom homes tailored to your lifestyle, needs, and dreams." },
+        { "type": "faq", "title": "FAQ", "text": "Answers to your most pressing real estate questions, from design and development to investment.", "items": ["dream-home", "design-build", "investors", "sustainable", "start-investing"] }
+      ]
+    },
+    {
+      "slug": "real-estate", "nav": "Development", "parent": "service", "title": "Real Estate Development | Credence Design Build", "description": "Urban renewal and smart growth: high-end homes, duplexes, and multifamily residences.",
+      "card": { "icon": "sprout", "image": "red-frame-street", "text": "We transform existing neighborhoods and underutilized spaces into vibrant, sustainable communities by creating high-end single-family homes, duplexes, and multifamily residences." },
+      "sections": [
+        { "type": "banner", "title": "Development", "image": "red-frame-aerial", "text": "We transform underutilized spaces into vibrant, sustainable communities with high-end homes, duplexes, and multifamily residences. Focusing on urban renewal and smart growth, we integrate modern design, energy efficiency, and functionality to create timeless, appealing spaces." },
+        { "type": "projects", "title": "Our Projects", "items": [
+            { "name": "Single Family", "image": "exterior-sheathing", "alt": "Exterior sheathing and new windows on a single family home" },
+            { "name": "Multi-Family", "image": "red-frame-street", "alt": "Three-storey multi-family building" },
+            { "name": "Mixed Use", "image": "floor-plan-main-b", "alt": "Main floor plan" },
+            { "name": "Side-by-Side Duplex", "image": "framing-plumbing", "alt": "Duplex interior framing with plumbing" }
+          ] },
+        { "type": "featured", "title": "Featured Projects", "text": "A closer look at recent work, shown from more than one angle.", "only": 0 },
+        { "type": "faq", "title": "FAQ", "text": "Development & Redevelopment", "items": ["what-development", "property-types", "design-build", "start-project", "permits"] }
+      ]
+    },
+    {
+      "slug": "design-build", "nav": "Design Build", "parent": "service", "title": "Design Build | Credence Design Build", "description": "One team, one contract, one vision: design and construction under one roof.",
+      "card": { "icon": "layers", "image": "framing-plumbing", "text": "We are a design-build firm specializing in crafting beautiful, functional residential houses tailored to our clients’ unique lifestyles. By combining design and construction under one roof, we streamline the process to deliver seamless communication, enhanced efficiency, and outstanding results." },
+      "sections": [
+        { "type": "banner", "title": "Design Build", "image": "red-frame-aerial", "text": "We transform underutilized spaces into vibrant, sustainable communities with high-end homes, duplexes, and multifamily residences." },
+        { "type": "benefits", "title": "One Team. One Contract. One Vision.", "text": "With design build, design and construction sit under one roof. Our architects, planners, and builders work together from the first sketch to the final walkthrough, so decisions are faster, costs stay clear, and the finished home matches the vision.", "items": [
+            { "icon": "handshake", "title": "Single Point of Contact", "text": "One accountable team from concept to completion." },
+            { "icon": "coins", "title": "Clear, Controlled Budgets", "text": "Costs are planned alongside the design, not after it." },
+            { "icon": "clock", "title": "Faster Delivery", "text": "Design and build overlap, which shortens timelines." },
+            { "icon": "leaf", "title": "Sustainable by Design", "text": "Energy-efficient systems and smart home features built in." }
+          ] },
+        { "type": "projects", "title": "Our Projects", "items": [
+            { "name": "Single Family", "image": "house-under-construction", "alt": "Single family home under construction" },
+            { "name": "Multi-Family", "image": "red-frame-street", "alt": "Three-storey multi-family building" },
+            { "name": "Mixed Use", "image": "floor-plan-foundation", "alt": "Foundation construction plan" },
+            { "name": "Side-by-Side Duplex", "image": "framing-interior", "alt": "Duplex interior framing" }
+          ] },
+        { "type": "featured", "title": "Featured Projects", "text": "A closer look at recent work, shown from more than one angle." },
+        { "type": "process", "title": "Our Design Build Process", "text": "A clear path from first conversation to move-in day.", "items": [
+            { "title": "Consultation", "text": "We learn your goals, site, budget, and timeline." },
+            { "title": "Design & Planning", "text": "Concepts, drawings, permits, and cost planning in one place." },
+            { "title": "Construction", "text": "Our team builds with quality checks at every stage." },
+            { "title": "Handover", "text": "Final walkthrough, keys, and ongoing support." }
+          ] },
+        { "type": "faq", "title": "FAQ", "text": "Sustainability & Smart Homes", "items": ["sustainable", "eco-homes", "smart-home"] }
+      ]
+    },
+    {
+      "slug": "custom-homes", "nav": "Custom Homes", "parent": "service", "title": "Custom Homes | Credence Design Build", "description": "Luxury custom homes, meticulously designed and built to exceed expectations.",
+      "card": { "icon": "house", "image": "house-under-construction", "text": "We craft luxury custom homes that embody elegance, innovation, and unparalleled attention to detail. Each home is a unique reflection of its owner, meticulously designed and built to exceed expectations." },
+      "sections": [
+        { "type": "banner", "title": "Custom Homes", "image": "house-under-construction", "text": "We craft luxury custom homes that embody elegance, innovation, and unparalleled attention to detail. Each home is a unique reflection of its owner, meticulously designed and built to exceed expectations." },
+        { "type": "projects", "title": "Our Projects", "items": [
+            { "name": "Single Family", "image": "exterior-sheathing", "alt": "Exterior sheathing and new windows on a single family home" },
+            { "name": "Multi-Family", "image": "red-frame-street", "alt": "Three-storey multi-family building" },
+            { "name": "Mixed Use", "image": "floor-plan-main-b", "alt": "Main floor plan" },
+            { "name": "Side-by-Side Duplex", "image": "framing-plumbing", "alt": "Duplex interior framing with plumbing" },
+            { "name": "Single Family", "image": "house-under-construction", "alt": "Single family home under construction" },
+            { "name": "Single Family", "image": "framing-interior", "alt": "Single family home interior framing" }
+          ] },
+        { "type": "faq", "title": "FAQ", "text": "Custom Homes", "items": ["dream-home", "customize", "timeline", "materials"] }
+      ]
+    },
+    {
+      "slug": "investments-advisory", "nav": "Investment & Advisory", "parent": "service", "title": "Investment & Advisory | Credence Design Build", "description": "Real estate investment opportunities and advisory services.",
+      "card": { "icon": "hand-coins", "image": "multi-family-front", "text": "We are a full-service real estate development and design-build firm creating exceptional properties that deliver long-term value. With expertise spanning development, investment, design, construction, and advisory, we offer a comprehensive approach to transforming ideas into thriving assets." },
+      "sections": [
+        { "type": "banner", "title": "Investment & Advisory", "image": "red-frame-street", "text": "We transform underutilized spaces into vibrant, sustainable communities with high-end homes, duplexes, and multifamily residences." },
+        { "type": "gallery", "title": "Our Projects", "drawings": true, "items": [
+            { "image": "floor-plan-main-b", "alt": "Main floor plan" },
+            { "image": "floor-plan-main-a", "alt": "Main floor plan, second sheet" },
+            { "image": "floor-plan-foundation", "alt": "Foundation construction plan" },
+            { "image": "elevations", "alt": "South and north elevations" }
+          ] },
+        { "type": "faq", "title": "FAQ", "text": "Investment, Sustainability & Smart Homes", "items": ["investors", "good-investment", "sustainable", "eco-homes", "smart-home"] }
+      ]
+    },
+    {
+      "slug": "gallery", "nav": "Gallery", "title": "Gallery | Credence Design Build", "description": "Homes, multi-family buildings, site photos, and drawings from Credence Design Build.",
+      "sections": [
+        { "type": "banner", "title": "Gallery", "image": "custom-duplex-front" },
+        { "type": "statement", "title": "You Deserve a Beautiful Home!", "text": ["We craft exceptional, innovative designs that not only elevate the standard of architectural excellence but also redefine real estate development — paving the way for a future rooted in sustainability, functionality, and timeless quality. Our commitment is to create spaces that inspire, endure, and add lasting value to the communities we serve."] },
+        { "type": "gallery", "items": [
+            { "image": "custom-duplex-front", "alt": "Custom duplex at night" },
+            { "image": "multi-family-side", "alt": "Multi-family residence from the corner" },
+            { "image": "single-family-stone", "alt": "Home with stone entry and wood door" },
+            { "image": "red-frame-street", "alt": "Multi-family building, street view" },
+            { "image": "side-by-side-duplex", "alt": "Side-by-side duplex at dusk" },
+            { "image": "single-family-gables", "alt": "Home with timber gables" },
+            { "image": "red-frame-aerial", "alt": "Multi-family building, aerial view" },
+            { "image": "single-family-brick", "alt": "Home with brick accents, landscaping in progress" },
+            { "image": "multi-family-front", "alt": "Multi-family residence, front view" },
+            { "image": "house-under-construction", "alt": "House exterior under construction" },
+            { "image": "framing-living", "alt": "Framed living area" },
+            { "image": "framing-interior", "alt": "Interior wall framing" },
+            { "image": "framing-plumbing", "alt": "Plumbing inside framed walls" },
+            { "image": "exterior-sheathing", "alt": "Exterior sheathing and new windows" },
+            { "image": "custom-duplex-side", "alt": "Custom duplex from the front path" }
+          ] }
+      ]
+    },
+    {
+      "slug": "blog", "nav": "Blog", "title": "Blog | Credence Design Build", "description": "Ideas and inspiration for designing and building your home.",
+      "sections": [ { "type": "banner", "title": "Blog", "image": "red-frame-street" }, { "type": "posts" } ]
+    },
+    {
+      "slug": "faqs", "nav": "FAQs", "title": "FAQs | Credence Design Build", "description": "Answers about custom homes, design build, development, investment, and sustainability.",
+      "sections": [
+        { "type": "banner", "title": "FAQs", "image": "red-frame-aerial" },
+        { "type": "mosaic", "items": [
+            { "title": "Custom Homes", "link": "custom-homes", "image": "red-frame-aerial", "alt": "Aerial view of a multi-family development", "text": "From bespoke designs, expert craftsmanship, energy-efficient solutions to excellent project delivery, let’s build the home you’ve always imagined.", "textFirst": true },
+            { "title": "Real Estate Development", "link": "real-estate", "image": "elevations", "alt": "South and north elevation drawings", "text": "At CDB, we transform ideas into thriving communities. From residential neighborhoods to commercial spaces, our developments are designed to inspire, connect, and grow." }
+          ] },
+        { "type": "faq", "title": "FAQ", "text": "Answers to your most pressing real estate questions, from design and construction to development and investment.", "items": ["dream-home", "customize", "timeline", "materials", "what-development", "property-types", "design-build", "start-project", "permits", "investors", "financing", "good-investment", "start-investing", "sustainable", "eco-homes", "smart-home"] }
+      ]
+    },
+    {
+      "slug": "contact-us", "nav": "Contact Us", "title": "Contact us | Credence Design Build", "description": "Send Credence Design Build a message about your home, development, or investment project.",
+      "noCta": true,
+      "sections": [
+        { "type": "banner", "title": "Contact Us", "image": "contact" },
+        { "type": "contact", "title": "Send a message to us and we will reply as soon as possible.", "text": "Let’s bring your real estate vision to life." },
+        { "type": "faq", "title": "FAQ", "text": "Answers to your most pressing real estate questions, from design and development to investment.", "items": ["dream-home", "design-build", "investors", "sustainable", "start-investing"] },
+        { "type": "map" }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "sustainable-and-eco-friendly-home-design-ideas-and-inspiration",
+      "title": "Sustainable and Eco-Friendly Home Design: Ideas and Inspiration",
+      "date": "2024-12-31", "image": "single-family-gables", "alt": "Home with timber gables and a planted front garden",
+      "intro": "Sustainable and eco-friendly home design is no longer a trend—it’s a lifestyle choice that positively impacts the environment and improves the quality of life for homeowners. By adopting environmentally conscious practices in architecture and interior design, we can create beautiful, functional spaces that align with our planet’s needs. Let’s explore some practical ideas and inspirations for designing your sustainable dream home.",
+      "parts": [
+        { "title": "Energy-Efficient Architecture", "text": "Designing with energy efficiency in mind reduces utility costs and minimizes the carbon footprint of your home. Features such as solar panels, high-performance windows, and insulation systems can help you achieve this.", "idea": "Install solar panels to harness renewable energy.", "inspiration": "Opt for energy-efficient windows with double or triple glazing to maintain indoor temperatures year-round." },
+        { "title": "Sustainable Building Materials", "text": "Using eco-friendly materials such as reclaimed wood, bamboo, and recycled metal reduces environmental impact while adding unique aesthetics to your home.", "idea": "Choose recycled or locally sourced materials for construction and décor.", "inspiration": "Incorporate bamboo flooring or reclaimed wooden beams for a rustic charm." },
+        { "title": "Water Conservation Features", "text": "Efficient water management is critical in sustainable design. Consider fixtures and systems that minimize water waste.", "idea": "Install low-flow faucets, showerheads, and dual-flush toilets.", "inspiration": "Use rainwater harvesting systems for irrigation and other non-potable needs." },
+        { "title": "Indoor Air Quality and Natural Ventilation", "text": "Ensuring good indoor air quality improves health and comfort. Incorporate plants, natural ventilation, and non-toxic materials.", "idea": "Use houseplants as natural air purifiers.", "inspiration": "Design windows and openings to allow cross-ventilation." },
+        { "title": "Smart Home Technology", "text": "Smart homes reduce energy consumption and enhance convenience. Automation and energy monitoring systems play a vital role in modern sustainable design.", "idea": "Use smart thermostats and lighting systems to optimize energy use.", "inspiration": "Control appliances remotely to minimize standby power consumption." },
+        { "title": "Eco-Friendly Outdoor Spaces", "text": "Sustainability extends beyond the walls of your home. Thoughtfully designed outdoor areas can conserve resources and support biodiversity.", "idea": "Create a xeriscaped garden with drought-tolerant plants.", "inspiration": "Add a composting station and a vegetable patch." },
+        { "title": "Minimalist and Multi-Functional Design", "text": "Minimalism reduces waste by encouraging mindful consumption. Multi-functional spaces maximize usability without the need for excessive resources.", "idea": "Invest in modular furniture to save space and materials.", "inspiration": "Combine a home office with a guest room to optimize space." }
+      ],
+      "outro": "Embracing sustainable and eco-friendly home design is a rewarding endeavor that benefits both homeowners and the planet. By integrating these ideas and inspirations, you can create a home that is not only beautiful and functional but also a testament to your commitment to sustainability."
+    }
+  ]
+}
