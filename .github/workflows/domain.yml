@@ -22,6 +22,7 @@ jobs:
       FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
       LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       CONTACT_TO: ${{ secrets.CONTACT_TO }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
       MODE: ${{ inputs.mode }}
       FTP_HOST: gra110.truehost.cloud
     steps:
@@ -37,9 +38,10 @@ jobs:
           php -r 'exit(filter_var(trim(getenv("CONTACT_TO")), FILTER_VALIDATE_EMAIL) ? 0 : 1);' || { echo "::error::CONTACT_TO is not a valid email address"; exit 1; }
       - name: Build
         run: |
+          [ -n "$SMTP_PASSWORD" ] || echo "::warning::SMTP_PASSWORD is not set, so the contact form cannot send yet"
           node build.mjs
           rm dist/config.sample.php
-          php -r '$c = ["to" => trim(getenv("CONTACT_TO")), "from" => "website@credencedesignbuild.ca"]; file_put_contents("dist/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");'
+          php -r '$c = ["to" => trim(getenv("CONTACT_TO")), "from" => "website@credencedesignbuild.ca", "password" => (string) getenv("SMTP_PASSWORD"), "host" => getenv("FTP_HOST")]; file_put_contents("dist/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");'
       - name: Install the upload tool
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
       # The host sends a valid certificate but leaves out the intermediate one.

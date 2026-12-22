@@ -14,7 +14,7 @@ Every push to `main` builds the site and uploads it to `public_html` on credence
 
 ## Contact form
 
-Messages go to the address in the `CONTACT_TO` repository secret. The deploy writes it into `config.php` on the server. Never commit `config.php`.
+The host has PHP `mail()` switched off, so the form sends through the mailbox `website@credencedesignbuild.ca`. Messages go to the address in the `CONTACT_TO` repository secret, and `SMTP_PASSWORD` holds the mailbox password. The deploy writes them into `config.php` on the server. Never commit `config.php`.
 
 ## Phone, address and social links
 

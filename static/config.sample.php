@@ -1,4 +1,4 @@
 <?php
-// Copy this file to config.php on the server and fill in both addresses.
-// "from" must be an address on this domain, or mail may be marked as spam.
-return ['to' => '', 'from' => ''];
+// The deploy writes config.php on the server from the repository secrets.
+// "from" is a mailbox on this domain and "password" is that mailbox's password.
+return ['to' => '', 'from' => '', 'password' => '', 'host' => ''];

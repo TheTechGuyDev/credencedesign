@@ -1,6 +1,8 @@
 <?php
-// Receives the contact form and emails it. The address is set in config.php (see config.sample.php).
+// Receives the contact form and emails it through a mailbox on this domain.
+// The addresses and mailbox password come from config.php (see config.sample.php).
 declare(strict_types=1);
+ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
 
@@ -15,16 +17,62 @@ function field(string $key, int $max): string {
 }
 
 // Always answer in a form the page can read, even if the server fails
-ini_set('display_errors', '0');
 set_exception_handler(function (Throwable $e): void {
     error_log('contact.php: ' . $e->getMessage());
     done(false, 'The message was not sent because of a problem on our side. Please try again later.', 500);
 });
 
-// TEMPORARY: server check
+/** Opens an encrypted connection to the mail server and returns it after the greeting. */
+function smtp_open(string $host) {
+    $tls = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $host]]);
+    $s = @stream_socket_client("ssl://$host:465", $no, $err, 15, STREAM_CLIENT_CONNECT, $tls);
+    if (!$s) throw new RuntimeException("mail server connection failed: $no $err " . (error_get_last()['message'] ?? ''));
+    stream_set_timeout($s, 15);
+    smtp_expect($s, 220);
+    smtp_say($s, 'EHLO credencedesignbuild.ca', 250);
+    return $s;
+}
+function smtp_expect($s, int $want): void {
+    do {
+        $line = fgets($s, 1024);
+        if ($line === false) throw new RuntimeException('mail server stopped answering');
+    } while (isset($line[3]) && $line[3] === '-');
+    if ((int) $line !== $want) throw new RuntimeException('mail server refused: ' . trim($line));
+}
+function smtp_say($s, string $text, int $want): void {
+    fwrite($s, $text . "\r\n");
+    smtp_expect($s, $want);
+}
+function smtp_send(array $c, string $replyTo, string $subject, string $body): void {
+    $s = smtp_open($c['host']);
+    smtp_say($s, 'AUTH LOGIN', 334);
+    smtp_say($s, base64_encode($c['from']), 334);
+    smtp_say($s, base64_encode($c['password']), 235);
+    smtp_say($s, "MAIL FROM:<{$c['from']}>", 250);
+    smtp_say($s, "RCPT TO:<{$c['to']}>", 250);
+    smtp_say($s, 'DATA', 354);
+    smtp_say($s, implode("\r\n", [
+        'Date: ' . date('r'),
+        "From: Credence Design Build website <{$c['from']}>",
+        "To: <{$c['to']}>",
+        "Reply-To: <$replyTo>",
+        'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
+        'Message-ID: <' . bin2hex(random_bytes(12)) . '@credencedesignbuild.ca>',
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: base64',
+        '',
+        rtrim(chunk_split(base64_encode($body))),
+        '.',
+    ]), 250);
+    fwrite($s, "QUIT\r\n");
+    fclose($s);
+}
+
+// TEMPORARY: checks the mail server connection, sends nothing
 if (isset($_GET['servercheck'])) {
-    $c = is_file(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : null;
-    echo json_encode(['php' => PHP_VERSION, 'mail' => function_exists('mail'), 'fsockopen' => function_exists('fsockopen'), 'stream_socket_client' => function_exists('stream_socket_client'), 'config' => is_array($c), 'temp' => is_writable(sys_get_temp_dir())]);
+    try { smtp_open('gra110.truehost.cloud'); echo '{"mailserver":"ok"}'; }
+    catch (Throwable $e) { echo json_encode(['mailserver' => $e->getMessage()]); }
     exit;
 }
 
@@ -43,10 +91,8 @@ if ($name === '' || $message === '') done(false, 'Please fill in your name and m
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) done(false, 'Please check your email address.', 422);
 
 $config = is_file(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
-$to   = $config['to'] ?? '';
-$from = $config['from'] ?? '';
-if (!filter_var($to, FILTER_VALIDATE_EMAIL) || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
-    error_log('contact.php: config.php is missing or has no valid addresses');
+if (!filter_var($config['to'] ?? '', FILTER_VALIDATE_EMAIL) || !filter_var($config['from'] ?? '', FILTER_VALIDATE_EMAIL) || empty($config['password']) || empty($config['host'])) {
+    error_log('contact.php: config.php is missing or incomplete');
     done(false, 'The message was not sent because the form is not set up yet.', 503);
 }
 
@@ -55,10 +101,7 @@ $file = sys_get_temp_dir() . '/cdb-contact-' . hash('sha256', $_SERVER['REMOTE_A
 $recent = array_filter(array_map('intval', explode("\n", (string) @file_get_contents($file))), fn($t) => $t > time() - 3600);
 if (count($recent) >= 5) done(false, 'You have sent several messages already. Please try again in an hour.', 429);
 
-$body = "Name: $name\nEmail: $email\nPhone: " . ($phone ?: '-') . "\nService: " . ($service ?: '-') . "\n\n$message\n";
-$sent = mail($to, '=?UTF-8?B?' . base64_encode("Website message from $name") . '?=', $body, [
-    'From' => $from, 'Reply-To' => $email, 'Content-Type' => 'text/plain; charset=UTF-8',
-]);
-if (!$sent) done(false, 'The message was not sent. Please try again later.', 500);
+smtp_send($config, $email, "Website message from $name",
+    "Name: $name\nEmail: $email\nPhone: " . ($phone ?: '-') . "\nService: " . ($service ?: '-') . "\n\n$message\n");
 @file_put_contents($file, implode("\n", [...$recent, time()]), LOCK_EX);
 done(true, $thanks);
