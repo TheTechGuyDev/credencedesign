@@ -55,7 +55,7 @@
     e.preventDefault();
     const out = $('.status', form), btn = $('button', form);
     const say = (t, bad) => { out.textContent = t; out.classList.toggle('bad', !!bad); };
-    if ('preview' in form.dataset || location.hostname.endsWith('.github.io')) return say('This is a preview, so nothing was sent. The form sends once the site is live.');
+    if (location.hostname.endsWith('.github.io')) return say('This is a preview, so nothing was sent. The form sends once the site is live.');
     btn.disabled = true; say('Sending…');
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
@@ -65,18 +65,4 @@
     } catch { say('The message was not sent. Check your connection and try again.', true); }
     btn.disabled = false;
   }));
-
-  // Preview only: all pages live in one file and the address after # picks one
-  const views = $$('[data-page]');
-  if (views.length) {
-    const go = first => {
-      const id = location.hash.slice(1) || 'home', v = views.find(x => x.dataset.page === id);
-      if (!v) return;
-      views.forEach(x => x.hidden = x !== v);
-      $$('header [data-to]').forEach(a => a.dataset.to === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-      subBtn.classList.toggle('active', !!$(`#sub [data-to="${id}"]`));
-      if (!first) scrollTo({ top: 0, behavior: 'instant' });
-    };
-    addEventListener('hashchange', () => go()); go(true);
-  }
 }

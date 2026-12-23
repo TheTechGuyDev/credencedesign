@@ -10,13 +10,13 @@ RewriteRule ^(?!\.well-known/) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteRule ^sample-page/?$ / [L,R=301]
 </IfModule>
 
-# contact.php is the only script that may be opened in a browser
+# contact.php and admin/api.php are the only scripts that may be opened in a browser
 <FilesMatch "\.(php|phtml|phar)$">
   Require all denied
 </FilesMatch>
-<Files "contact.php">
+<FilesMatch "^(contact|api)\.php$">
   Require all granted
-</Files>
+</FilesMatch>
 
 <IfModule mod_headers.c>
 Header always set X-Content-Type-Options "nosniff"

@@ -1,1 +1,8 @@
-{ "name": "credence-design-build", "private": true, "type": "module", "scripts": { "build": "node build.mjs", "preview": "node build.mjs --preview" } }
+{
+  "name": "credence-design-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

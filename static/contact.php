@@ -84,6 +84,9 @@ if ($name === '' || $message === '') done(false, 'Please fill in your name and m
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) done(false, 'Please check your email address.', 422);
 
 $config = is_file(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
+// The admin can change who receives the messages
+$saved = @json_decode((string) @file_get_contents(($config['data_dir'] ?? dirname(__DIR__) . '/cdb-admin-data') . '/settings.json'), true);
+if (!empty($saved['contact_to'])) $config['to'] = $saved['contact_to'];
 if (!filter_var($config['to'] ?? '', FILTER_VALIDATE_EMAIL) || !filter_var($config['from'] ?? '', FILTER_VALIDATE_EMAIL) || empty($config['password']) || empty($config['host'])) {
     error_log('contact.php: config.php is missing or incomplete');
     done(false, 'The message was not sent because the form is not set up yet.', 503);

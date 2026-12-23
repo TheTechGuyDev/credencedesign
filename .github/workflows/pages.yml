@@ -24,7 +24,7 @@ jobs:
       - run: node build.mjs
         env:
           BASE: /${{ github.event.repository.name }}/
-      - run: rm -f dist/.htaccess dist/contact.php dist/config.sample.php
+      - run: rm -rf dist/.htaccess dist/contact.php dist/config.sample.php dist/admin
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
